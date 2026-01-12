@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Horloge Numérique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #000;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        #clock {
+            font-size: 10rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        #bgLabel {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1rem;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        #bgLabel:hover {
+            opacity: 1;
+        }
+
+        #bgInput {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00</div>
+
+    <label id="bgLabel" for="bgInput">Changer le fond d’écran</label>
+    <input type="file" id="bgInput" accept="image/*">
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, "0");
+            const m = String(now.getMinutes()).padStart(2, "0");
+            document.getElementById("clock").textContent = `${h}:${m}`;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        document.getElementById("bgInput").addEventListener("change", function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.body.style.backgroundImage = `url('${e.target.result}')`;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+</body>
+</html>
